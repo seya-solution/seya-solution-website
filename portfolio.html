@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Seya Solution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#061B35',
+        'on-primary': '#FFFFFF',
+        'secondary': '#00C8F0',
+        'on-secondary': '#061B35',
+        'accent': '#38BDF8',
+        'on-accent': '#061B35',
+        'surface': '#FFFFFF',
+        'on-surface': '#10243A',
+        'surface-light': '#F3F8FC',
+        'on-surface-light': '#10243A',
+        'surface-alt': '#EBF1FF',
+        'on-surface-alt': '#10243A',
+        'navy-elevated': '#1E314C',
+        'on-navy-elevated': '#FFFFFF',
+        'on-navy-muted': '#B5C7E9',
+        'navy-muted': '#354860',
+        'navy-subtle': '#4D6078',
+        'navy-border': '#D5E3FF',
+        'cyan-tint': '#DBF5FF',
+        'on-cyan-tint': '#003642',
+        'cyan-deep': '#00677D',
+        'on-cyan-deep': '#FFFFFF',
+        'sky-tint': '#E3F3FF',
+        'on-sky-tint': '#00354A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'accordion-toggle': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-navy-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <a href="index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md">
+            <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="#00C8F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15 7H20V12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Seya Solution</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep">Your Growth • Our Strategy</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+            <a href="index.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+            <a href="about.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">About Us</span>
+            </a>
+            <a href="services.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Services</span>
+            </a>
+            <a href="portfolio.html" aria-current="page" class="font-label text-label-lg text-cyan-deep border-b-2 border-secondary py-1">
+              <span data-design-text-token="label-lg">Portfolio</span>
+            </a>
+            <a href="contact.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Contact Us</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-navy-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Get a Free Consultation</span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-light text-on-surface border border-navy-border transition-colors duration-state-change hover:bg-cyan-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-navy-border bg-surface px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-2">
+          <a href="index.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Home</a>
+          <a href="about.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">About Us</a>
+          <a href="services.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Services</a>
+          <a href="portfolio.html" aria-current="page" class="px-4 py-2.5 rounded-md bg-cyan-tint text-on-cyan-tint font-label text-label-lg">Portfolio</a>
+          <a href="contact.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Contact Us</a>
+          <a href="contact.html" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Get a Free Consultation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Banner -->
+      <section class="bg-primary text-on-primary py-section-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase tracking-wider">Our Work</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              Creative Work That Makes an Impact
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-navy-muted text-pretty">
+              Explore our creative direction across social media design, branding, video editing, web development, and digital marketing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Filter & Gallery -->
+      <section class="bg-surface-light py-section-md lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+
+          <!-- Category Filters -->
+          <div role="tablist" aria-label="Portfolio Categories" class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-filter="all" class="filter-btn px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">All Projects</button>
+            <button type="button" data-filter="social" class="filter-btn px-5 py-2.5 rounded-full bg-surface text-on-surface border border-navy-border hover:border-secondary font-label text-label-lg transition-colors duration-state-change">Social Media Designs</button>
+            <button type="button" data-filter="branding" class="filter-btn px-5 py-2.5 rounded-full bg-surface text-on-surface border border-navy-border hover:border-secondary font-label text-label-lg transition-colors duration-state-change">Branding &amp; Graphic Design</button>
+            <button type="button" data-filter="video" class="filter-btn px-5 py-2.5 rounded-full bg-surface text-on-surface border border-navy-border hover:border-secondary font-label text-label-lg transition-colors duration-state-change">Video Editing</button>
+            <button type="button" data-filter="web" class="filter-btn px-5 py-2.5 rounded-full bg-surface text-on-surface border border-navy-border hover:border-secondary font-label text-label-lg transition-colors duration-state-change">Website Development</button>
+            <button type="button" data-filter="marketing" class="filter-btn px-5 py-2.5 rounded-full bg-surface text-on-surface border border-navy-border hover:border-secondary font-label text-label-lg transition-colors duration-state-change">Digital Marketing</button>
+          </div>
+
+          <!-- Portfolio Grid (Modular & Easy to Replace) -->
+          <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+            <!-- Item 1: Social Media Designs -->
+            <article data-category="social" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBngFHiA2AUAbNc1yt6L1yi-4YsxOh0jT8ok5J23y8gx3x940JGu41ot51WkDaxCG08K7MIfNmjgmijDAmaWXngRT3U3JRKvlPSFW-tFEllDB6tvgjvtjoQgycb6SsaLYx7Dty4GdJTtzE6vYBx6XAIfkGWLoci9uuzGS2l9PQMYsaZDzVgrS0pGsBv2w2VbhbmLZv94N5HgGtB4uj7UIKZNK-V9DT-dKzD8_h-n4z_WRARxeVFlUZQDGxvhRou-IkG" alt="Social Media Campaign Visual Mockup" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Social Media Designs</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Social Campaign Kit</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Cohesive feed templates, promotional carousels, and story visuals designed for consistent brand engagement.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="Social Campaign Kit" data-project-category="Social Media Designs" data-project-desc="Modular social media graphics system built for multi-platform campaigns, including announcement posts, carousels, and story layouts." data-project-img="../../images/portfolio_social_design.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 2: Branding & Graphic Design -->
+            <article data-category="branding" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCjKUVRni6OYuWMd2eQqY-RZkomNVfgoLt-I4GNUZ5CoGhef_3pHAn1y0zvFXPgfpoEqG15poAv1krOY5x4SDIgqH9C3T3Y_CryddyisTJgdg0xGyyv-L-3TTVgcwWp48xqiphSYybC5v3Q-TBwSYlsJzbl67-by0b5d5cJAXNysgnuj4JzS_T_S-fUO7smhhAeiraopdphV-12gEr9ydWyhxqWRgIGcT-qI4gwCCncCd1cykG97xOCroYDC9A3ZM_Ex-JUA" alt="Brand Identity and Stationery Mockup" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Branding &amp; Graphic Design</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Brand Identity System</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Logo system, color palette, typography guidelines, and print stationery templates ready for business launch.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="Brand Identity System" data-project-category="Branding &amp; Graphic Design" data-project-desc="Complete visual identity package covering logo marks, business cards, digital stationery, and brand usage guidelines." data-project-img="../../images/portfolio_branding_identity.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 3: Video Editing -->
+            <article data-category="video" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCB4tUH1m_tdHd30WXNw0ghDiKhwbcvkAluRCOUpNfsXY6xMNB7vBfmlBr9fVR66bv1xKWcjkc5i469jp1YJtVo1b_wmziDJFY0GbYLtjXDbVhaNkOawnma-lwXicbC-ni7WSf32w2PKdL6ubRowAMlExozXVpoFFWCgLDWQiNEAtX3IPskV-fAdffztrR-Rg5bkydJO4AOthW8U6Ff-gXCIFA5VbfGkng3BF26DBrTvVIqPU-GLOeB7eiagCxTEtg" alt="Video Editing Production Workstation Mockup" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Video Editing</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Promotional Video Reel</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Dynamic commercial edits, motion captions, and short-form social reels crafted for viewer retention.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="Promotional Video Reel" data-project-category="Video Editing" data-project-desc="Post-production showcase featuring rhythmic cuts, clean lower-thirds, color grading, and platform-ready aspect ratios." data-project-img="../../images/portfolio_video_editing.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 4: Website Development -->
+            <article data-category="web" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0UcvHjDRKtOWfvxUCcfAltlhCZ5ZgFvfYdW6pczuu9jG6-vUQJOxvCVyvcM-uKRdEomZPeErrt7jx1FQcIK_-w9RnG0F3gqddX2Q4dFMLYqvoeGCi5owfIPAEZI_gcWG7n4159fU_adZWPNocGXoTV05GFBUbsAeel-HYh4RkasEQ7MesEjjpyogGtkiCxoL_UJyVwfd8sPjvAhRp43r5s4kq0Xe_5-GrijcKRu2yJiAFUDMp0vHDWQK5" alt="Responsive Website Development Mockup" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Website Development</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Business Web Platform</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Clean, mobile-first corporate website architecture designed for fast loading and clear inquiry conversion.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="Business Web Platform" data-project-category="Website Development" data-project-desc="Custom responsive website layout featuring structured service navigation, accessible forms, and cross-device consistency." data-project-img="../../images/portfolio_web_dev.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 5: Digital Marketing -->
+            <article data-category="marketing" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:-translate-y-1 hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1EUKkotylqXso9ab043BUJgOVWLa3cA-WJIWqPzvMGTYYteItBTIpvokDjw-mzryXELqsyOqqye5TXIOed4Y39-UEet3klMxv1pMiypE2DZzr3SvL152Q2kXh59ZY_799ieV6oU_EUwloB4oSeR4H651T82Vlp2tGGCC79FbqDFSo02rYxwIJDE7mzcXUeBPvF7g5QMsqhH7cRVdCnv_KJ7VxdvNJYX7PL6vbGymfiA4mRQ6mhmkkrypVRJ1wXZ97XqteAg" alt="Digital Marketing Strategy and SEO Analytics Mockup" class="w-full h-full object-cover transition-transform duration-card-lift group-hover:scale-105">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Digital Marketing</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Growth &amp; SEO Blueprint</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Structured search visibility, content planning, and performance tracking framework for online growth.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="Growth &amp; SEO Blueprint" data-project-category="Digital Marketing" data-project-desc="Integrated digital marketing and SEO structure combining keyword mapping, landing page funnels, and analytics reporting." data-project-img="../../images/portfolio_digital_marketing.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 6: E-Commerce & Shopify -->
+            <article data-category="web" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group portfolio-item bg-surface border border-navy-border rounded-lg overflow-hidden shadow-sm flex flex-col justify-between h-full transition-all duration-card-lift hover:-translate-y-1 hover:border-secondary hover:shadow-md">
+              <div>
+                <div class="aspect-[4/3] bg-surface-alt overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6maDAfZsdtRzsgcNqA2-ZiQtlQtivfEj6fXYVxiG-GtpoCgwVjxZlqGL4_5nh9QFx7q-UUg_iLe2FsrQLLZ6k9olySjOX4GXL90zb3HLJNDTOCHnYe_KUmzYH7sxxdA2aH7jm6pAnJwzb7kAfw8K6-ZpRL23i5EMu4LkPL-IiNBdmIm7jnUsD9rPvhNUM4DLH1fl_gBdPyXXARM1vVzyLh3aLunRr8LflbCAzZ_uWr5cLpeqBHLM3Ybu9uA" alt="E-Commerce Storefront UI Mockup" class="w-full h-full object-cover transition-transform duration-card-lift group-hover:scale-105">
+                </div>
+                <div class="p-6 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Website Development</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">E-Commerce Storefront</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Modern online store layout with intuitive product discovery, clean collection grids, and streamlined checkout.</p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-2">
+                <button type="button" data-project-title="E-Commerce Storefront" data-project-category="Website Development" data-project-desc="Responsive e-commerce storefront mockup built for Shopify and WordPress WooCommerce with clear product hierarchy." data-project-img="../../images/portfolio_ecommerce.jpg" class="view-project-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-light text-on-surface border border-navy-border font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Section -->
+      <section class="bg-primary text-on-primary py-section-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-6">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
+            Ready to Grow Your Business?
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-navy-muted max-w-2xl text-pretty">
+            Let&#39;s turn your ideas into powerful digital experiences. Connect with Seya Solution and take the next step toward your business goals.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a href="contact.html" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change hover:bg-accent">
+              <span data-design-text-token="label-lg">Start Your Project</span>
+            </a>
+            <a href="contact.html" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-navy-elevated text-on-navy-elevated border border-navy-border/30 font-label text-label-lg transition-colors duration-state-change hover:border-secondary">
+              <span data-design-text-token="label-lg">Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Project Preview Modal -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 bg-primary/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-surface text-on-surface rounded-xl max-w-2xl w-full overflow-hidden border border-navy-border shadow-2xl">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-navy-border">
+          <div>
+            <span id="modal-category" class="font-label text-label-sm text-cyan-deep uppercase tracking-wider">Category</span>
+            <h3 id="modal-title" class="font-headline text-title-lg text-on-surface">Project Title</h3>
+          </div>
+          <button id="modal-close" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-light text-on-surface hover:bg-cyan-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-6 flex flex-col gap-4">
+          <img id="modal-img" src alt class="w-full rounded-lg object-cover aspect-[4/3] bg-surface-alt">
+          <p id="modal-desc" class="font-body text-body-md text-navy-muted"></p>
+          <div class="flex justify-end pt-2">
+            <a href="contact.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-navy-elevated">
+              <span>Start a Similar Project</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary border-t border-navy-elevated pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-navy-elevated">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-md bg-navy-elevated border border-secondary/30 flex items-center justify-center shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 17L10 11L14 15L20 7" stroke="#00C8F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M15 7H20V12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Seya Solution</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Your Growth • Our Strategy</p>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted text-pretty">
+              Creative digital solutions designed to help businesses build their online presence and grow.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Quick Links</h3>
+            <ul class="flex flex-col gap-2">
+              <li><a href="index.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Home</a></li>
+              <li><a href="about.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">About</a></li>
+              <li><a href="services.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Services</a></li>
+              <li><a href="portfolio.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Portfolio</a></li>
+              <li><a href="contact.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Services</h3>
+            <ul class="flex flex-col gap-2">
+              <li><a href="services.html#digital-marketing" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Digital Marketing</a></li>
+              <li><a href="services.html#graphic-design" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Graphic Design</a></li>
+              <li><a href="services.html#video-editing" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Video Editing</a></li>
+              <li><a href="services.html#web-development" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Web Development</a></li>
+              <li><a href="services.html#seo" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">SEO</a></li>
+              <li><a href="services.html#wordpress" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">WordPress</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Contact</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li>
+                <a href="https://wa.me/923272873327" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">chat</span>
+                  <span>WhatsApp: +92 327 2873327</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:iamofficialmuhammadahmed@gmail.com" class="inline-flex items-center gap-2 font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">mail</span>
+                  <span>iamofficialmuhammadahmed@gmail.com</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+              </a>
+              <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 3.8a6 6 0 100 12 6 6 0 000-12zm0 9.9a3.9 3.9 0 110-7.8 3.9 3.9 0 010 7.8zm6.4-10.1a1.4 1.4 0 11-2.8 0 1.4 1.4 0 012.8 0z"></path></svg>
+              </a>
+              <a href="#" aria-label="Threads" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.74-1.757-.515-.598-1.295-.903-2.317-.906h-.036c-.82 0-1.91.224-2.548 1.174l-1.714-1.18c.918-1.366 2.446-2.126 4.262-2.126h.05c3.21.019 5.14 2.025 5.29 5.502.31.14.607.298.89.474 1.326.826 2.248 2.016 2.668 3.44.576 1.954.17 4.492-1.946 6.564C18.374 23.164 15.862 23.977 12.186 24z"></path></svg>
+              </a>
+              <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+              </a>
+              <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+              <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 text-center">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">
+            © 2026 Seya Solution. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        var icon = btn.querySelector('.material-symbols-outlined');
+        btn.addEventListener('click', function() {
+          var isHidden = menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          if (icon) icon.textContent = isHidden ? 'menu' : 'close';
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var items = document.querySelectorAll('.portfolio-item');
+      filterBtns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          var filter = b.getAttribute('data-filter');
+          filterBtns.forEach(function(other) {
+            other.classList.remove('bg-primary', 'text-on-primary');
+            other.classList.add('bg-surface', 'text-on-surface', 'border', 'border-navy-border');
+          });
+          b.classList.add('bg-primary', 'text-on-primary');
+          b.classList.remove('bg-surface', 'text-on-surface', 'border', 'border-navy-border');
+          items.forEach(function(item) {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var modal = document.getElementById('project-modal');
+      var modalClose = document.getElementById('modal-close');
+      var modalTitle = document.getElementById('modal-title');
+      var modalCategory = document.getElementById('modal-category');
+      var modalDesc = document.getElementById('modal-desc');
+      var modalImg = document.getElementById('modal-img');
+      document.querySelectorAll('.view-project-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          modalTitle.textContent = btn.getAttribute('data-project-title');
+          modalCategory.textContent = btn.getAttribute('data-project-category');
+          modalDesc.textContent = btn.getAttribute('data-project-desc');
+          modalImg.src = btn.getAttribute('data-project-img');
+          modalImg.alt = btn.getAttribute('data-project-title');
+          modal.classList.remove('hidden');
+        });
+      });
+      if (modalClose) {
+        modalClose.addEventListener('click', function() {
+          modal.classList.add('hidden');
+        });
+      }
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

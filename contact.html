@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Seya Solution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#061B35',
+        'on-primary': '#FFFFFF',
+        'secondary': '#00C8F0',
+        'on-secondary': '#061B35',
+        'accent': '#38BDF8',
+        'on-accent': '#061B35',
+        'surface': '#FFFFFF',
+        'on-surface': '#10243A',
+        'surface-light': '#F3F8FC',
+        'on-surface-light': '#10243A',
+        'surface-alt': '#EBF1FF',
+        'on-surface-alt': '#10243A',
+        'navy-elevated': '#1E314C',
+        'on-navy-elevated': '#FFFFFF',
+        'on-navy-muted': '#B5C7E9',
+        'navy-muted': '#354860',
+        'navy-subtle': '#4D6078',
+        'navy-border': '#D5E3FF',
+        'cyan-tint': '#DBF5FF',
+        'on-cyan-tint': '#003642',
+        'cyan-deep': '#00677D',
+        'on-cyan-deep': '#FFFFFF',
+        'sky-tint': '#E3F3FF',
+        'on-sky-tint': '#00354A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'accordion-toggle': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-navy-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 gap-4">
+          <a href="index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md">
+            <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="#00C8F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15 7H20V12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Seya Solution</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-deep">Your Growth • Our Strategy</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+            <a href="index.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+            <a href="about.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">About Us</span>
+            </a>
+            <a href="services.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Services</span>
+            </a>
+            <a href="portfolio.html" class="font-label text-label-lg text-navy-muted hover:text-on-surface transition-colors duration-state-change py-1">
+              <span data-design-text-token="label-lg">Portfolio</span>
+            </a>
+            <a href="contact.html" aria-current="page" class="font-label text-label-lg text-cyan-deep border-b-2 border-secondary py-1">
+              <span data-design-text-token="label-lg">Contact Us</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-navy-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Get a Free Consultation</span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-light text-on-surface border border-navy-border transition-colors duration-state-change hover:bg-cyan-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-navy-border bg-surface px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-2">
+          <a href="index.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Home</a>
+          <a href="about.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">About Us</a>
+          <a href="services.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Services</a>
+          <a href="portfolio.html" class="px-4 py-2.5 rounded-md text-on-surface hover:bg-surface-light font-label text-label-lg">Portfolio</a>
+          <a href="contact.html" aria-current="page" class="px-4 py-2.5 rounded-md bg-cyan-tint text-on-cyan-tint font-label text-label-lg">Contact Us</a>
+          <a href="contact.html" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Get a Free Consultation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Banner -->
+      <section class="bg-primary text-on-primary py-section-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl flex flex-col gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase tracking-wider">Get In Touch</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              Let&#39;s Talk About Your Project
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-navy-muted text-pretty">
+              Have a project in mind? We&#39;d love to hear from you. Send us your requirements and our team will get in touch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Details + Inquiry Form -->
+      <section class="bg-surface-light py-section-md lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+            <!-- Direct Contact Card -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <div class="bg-primary text-on-primary rounded-xl p-8 flex flex-col gap-6 shadow-md">
+                <div class="flex flex-col gap-2">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Direct Contact</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-navy-muted">
+                    Reach out directly via WhatsApp or email for quick consultations and project quotations.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-5 pt-2">
+                  <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-md bg-navy-elevated border border-secondary/30 flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chat</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-navy-muted">WhatsApp</span>
+                      <a href="https://wa.me/923272873327" target="_blank" rel="noopener noreferrer" class="font-title text-title-md text-on-primary hover:text-secondary transition-colors">
+                        +92 327 2873327
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-md bg-navy-elevated border border-secondary/30 flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">mail</span>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-navy-muted">Email</span>
+                      <a href="mailto:iamofficialmuhammadahmed@gmail.com" class="font-title text-title-md text-on-primary hover:text-secondary transition-colors break-all">
+                        iamofficialmuhammadahmed@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-navy-elevated">
+                  <!-- COMPONENT: button-with-icon -->
+                  <a href="https://wa.me/923272873327" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change hover:bg-accent">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Chat on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inquiry Form -->
+            <div class="lg:col-span-7">
+              <div class="bg-surface border border-navy-border rounded-xl p-8 shadow-sm">
+                <form id="contact-form" class="flex flex-col gap-5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Full Name -->
+                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Full Name</span>
+                      <input type="text" name="fullName" required placeholder="Enter your full name" class="w-full rounded-md border border-navy-border bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-navy-subtle focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30">
+                    </label>
+
+                    <!-- Email Address -->
+                    <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email Address</span>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-title-md text-navy-subtle absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                        <input type="email" name="email" required inputmode="email" placeholder="you@company.com" class="w-full rounded-md border border-navy-border bg-surface pl-10 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-navy-subtle focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30">
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- WhatsApp Number -->
+                    <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">WhatsApp Number</span>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined text-title-md text-navy-subtle absolute left-3.5 pointer-events-none" aria-hidden="true">call</span>
+                        <input type="tel" name="whatsapp" required inputmode="tel" placeholder="+92 300 0000000" class="w-full rounded-md border border-navy-border bg-surface pl-10 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-navy-subtle focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30">
+                      </div>
+                    </label>
+
+                    <!-- Service Required -->
+                    <label class="flex flex-col gap-1.5 w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Service Required</span>
+                      <select name="service" required class="w-full rounded-md border border-navy-border bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30">
+                        <option value>Select a service</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                        <option value="Social Media Marketing">Social Media Marketing</option>
+                        <option value="Graphic Designing">Graphic Designing</option>
+                        <option value="Video Editing">Video Editing</option>
+                        <option value="Website Development">Website Development</option>
+                        <option value="WordPress Development">WordPress Development</option>
+                        <option value="SEO Services">SEO Services</option>
+                        <option value="Shopify &amp; E-commerce">Shopify &amp; E-commerce</option>
+                        <option value="Content Writing">Content Writing</option>
+                        <option value="Data Entry &amp; Data Management">Data Entry &amp; Data Management</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <!-- Project Budget (Optional) -->
+                  <label class="flex flex-col gap-1.5 w-full">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project Budget (Optional)</span>
+                    <input type="text" name="budget" placeholder="e.g., $500 – $1,500" class="w-full rounded-md border border-navy-border bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-navy-subtle focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30">
+                  </label>
+
+                  <!-- Project Details -->
+                  <label class="flex flex-col gap-1.5 w-full">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project Details</span>
+                    <textarea name="details" rows="4" required placeholder="Tell us about your business, goals, and timeline..." class="w-full rounded-md border border-navy-border bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-navy-subtle focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30"></textarea>
+                  </label>
+
+                  <div id="form-feedback" class="hidden rounded-md bg-cyan-tint text-on-cyan-tint px-4 py-3 font-body text-body-md">
+                    Thank you for your inquiry! Our team will review your project details and reach out shortly.
+                  </div>
+
+                  <div class="pt-2">
+                    <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-navy-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+                      <span data-design-text-token="label-lg">Send Inquiry</span>
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="bg-surface py-section-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="text-center">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-3">
+            <details name="faq-contact" open class="group bg-surface border border-navy-border rounded-lg overflow-hidden open:border-secondary">
+              <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-light">
+                <span data-design-text-token="title-md">How can I request a project quotation?</span>
+                <span class="material-symbols-outlined text-title-lg text-cyan-deep transition-transform duration-accordion-toggle group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-6 pb-5 pt-2 border-t border-navy-border/50">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted break-words">Fill out the inquiry form above with your project requirements, or message us directly on WhatsApp (+92 327 2873327) or email (iamofficialmuhammadahmed@gmail.com).</p>
+              </div>
+            </details>
+
+            <details name="faq-contact" class="group bg-surface border border-navy-border rounded-lg overflow-hidden open:border-secondary">
+              <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-light">
+                <span data-design-text-token="title-md">Do you work with international clients?</span>
+                <span class="material-symbols-outlined text-title-lg text-cyan-deep transition-transform duration-accordion-toggle group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-6 pb-5 pt-2 border-t border-navy-border/50">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Yes. We work with businesses locally and internationally, coordinating smoothly across time zones.</p>
+              </div>
+            </details>
+
+            <details name="faq-contact" class="group bg-surface border border-navy-border rounded-lg overflow-hidden open:border-secondary">
+              <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-title text-title-md text-on-surface hover:bg-surface-light">
+                <span data-design-text-token="title-md">Can I hire Seya Solution for a single project?</span>
+                <span class="material-symbols-outlined text-title-lg text-cyan-deep transition-transform duration-accordion-toggle group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-6 pb-5 pt-2 border-t border-navy-border/50">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Yes, you can hire us for a single project or ongoing monthly digital marketing and creative support.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary border-t border-navy-elevated pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-navy-elevated">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-md bg-navy-elevated border border-secondary/30 flex items-center justify-center shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 17L10 11L14 15L20 7" stroke="#00C8F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M15 7H20V12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Seya Solution</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Your Growth • Our Strategy</p>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted text-pretty">
+              Creative digital solutions designed to help businesses build their online presence and grow.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Quick Links</h3>
+            <ul class="flex flex-col gap-2">
+              <li><a href="index.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Home</a></li>
+              <li><a href="about.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">About</a></li>
+              <li><a href="services.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Services</a></li>
+              <li><a href="portfolio.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Portfolio</a></li>
+              <li><a href="contact.html" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Services</h3>
+            <ul class="flex flex-col gap-2">
+              <li><a href="services.html#digital-marketing" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Digital Marketing</a></li>
+              <li><a href="services.html#graphic-design" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Graphic Design</a></li>
+              <li><a href="services.html#video-editing" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Video Editing</a></li>
+              <li><a href="services.html#web-development" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">Web Development</a></li>
+              <li><a href="services.html#seo" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">SEO</a></li>
+              <li><a href="services.html#wordpress" class="font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">WordPress</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Contact</h3>
+            <ul class="flex flex-col gap-2.5">
+              <li>
+                <a href="https://wa.me/923272873327" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">chat</span>
+                  <span>WhatsApp: +92 327 2873327</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:iamofficialmuhammadahmed@gmail.com" class="inline-flex items-center gap-2 font-body text-body-sm text-on-navy-muted hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">mail</span>
+                  <span>iamofficialmuhammadahmed@gmail.com</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+              </a>
+              <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 3.8a6 6 0 100 12 6 6 0 000-12zm0 9.9a3.9 3.9 0 110-7.8 3.9 3.9 0 010 7.8zm6.4-10.1a1.4 1.4 0 11-2.8 0 1.4 1.4 0 012.8 0z"></path></svg>
+              </a>
+              <a href="#" aria-label="Threads" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.74-1.757-.515-.598-1.295-.903-2.317-.906h-.036c-.82 0-1.91.224-2.548 1.174l-1.714-1.18c.918-1.366 2.446-2.126 4.262-2.126h.05c3.21.019 5.14 2.025 5.29 5.502.31.14.607.298.89.474 1.326.826 2.248 2.016 2.668 3.44.576 1.954.17 4.492-1.946 6.564C18.374 23.164 15.862 23.977 12.186 24z"></path></svg>
+              </a>
+              <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+              </a>
+              <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+              <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full bg-navy-elevated text-on-navy-muted hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 text-center">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy-muted">
+            © 2026 Seya Solution. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        var icon = btn.querySelector('.material-symbols-outlined');
+        btn.addEventListener('click', function() {
+          var isHidden = menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          if (icon) icon.textContent = isHidden ? 'menu' : 'close';
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      var feedback = document.getElementById('form-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var fields = form.elements;
+          var message = [
+            'New project inquiry — Seya Solution',
+            'Name: ' + fields['fullName'].value.trim(),
+            'Email: ' + fields['email'].value.trim(),
+            'WhatsApp: ' + fields['whatsapp'].value.trim(),
+            'Service: ' + fields['service'].value,
+            'Budget: ' + (fields['budget'].value.trim() || 'Not specified'),
+            'Project details: ' + fields['projectDetails'].value.trim()
+          ].join('
+');
+          window.open('https://wa.me/923272873327?text=' + encodeURIComponent(message), '_blank', 'noopener');
+          feedback.textContent = 'Your inquiry is ready to send in WhatsApp. Please press Send in WhatsApp to complete it.';
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
